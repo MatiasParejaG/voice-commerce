@@ -2,16 +2,15 @@
 
 Ecommerce de tecnología con integración de **Voice Commerce** (compras por voz). Permite a los usuarios navegar por un catálogo de productos electrónicos, gestionar un carrito de compras y realizar pedidos tanto de forma tradicional como mediante comandos de voz.
 
-> 🔊 **Diferenciador clave:** Interactúa con toda la tienda usando tu voz. Busca productos, añádelos al carrito, consulta el total y confirma tu compra sin tocar el teclado.
+> **Diferenciador:** Interactúa con toda la tienda usando tu voz. Busca productos, añádelos al carrito, consulta el total y confirma tu compra sin tocar el teclado.
 
 ---
 
-## 📑 Tabla de contenidos
+## Tabla de contenidos
 
 - [Descripción general](#-descripción-general)
 - [Características principales](#-características-principales)
 - [Stack tecnológico](#-stack-tecnológico)
-- [Arquitectura general](#-arquitectura-general)
 - [Requisitos previos](#-requisitos-previos)
 - [Guía de instalación](#-guía-de-instalación)
 - [Guía de uso](#-guía-de-uso)
@@ -25,7 +24,7 @@ Ecommerce de tecnología con integración de **Voice Commerce** (compras por voz
 
 ---
 
-## 📝 Descripción general
+## Descripción general
 
 VoiceCommerce es un prototipo funcional de ecommerce especializado en productos de tecnología que explora el paradigma del **Voice Commerce**. El sistema combina una interfaz web moderna y responsive con un backend robusto, y añade una capa de interacción por voz que permite a los usuarios realizar operaciones de compra de forma conversacional.
 
@@ -33,7 +32,7 @@ El proyecto está diseñado como demostración de concepto, priorizando la funci
 
 ---
 
-## ✨ Características principales
+## Características principales
 
 ### Ecommerce tradicional
 - **Catálogo de productos:** 20 productos de tecnología reales (smartphones, portátiles, auriculares, tablets, monitores, periféricos, televisores, cámaras).
@@ -51,14 +50,9 @@ El proyecto está diseñado como demostración de concepto, priorizando la funci
 - **Comprar por voz:** *"Comprar"* o *"Checkout"* — confirma el pedido y vacía el carrito.
 - **Respuestas habladas:** El sistema responde en voz alta confirmando cada acción.
 
-### Técnicas
-- **API RESTful** documentada con Swagger (`/api-docs`).
-- **Tests de integración** con Jest + Supertest (26 tests).
-- **Seed de datos** automático para poblar MongoDB.
-
 ---
 
-## 🛠 Stack tecnológico
+## Stack tecnológico
 
 | Capa | Tecnología | Versión |
 |---|---|---|
@@ -71,45 +65,6 @@ El proyecto está diseñado como demostración de concepto, priorizando la funci
 | **Documentación** | Swagger UI | — |
 
 ---
-
-## 🏗 Arquitectura general
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                         CLIENTE                              │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │  React 18 + Vite + Tailwind CSS   (Puerto 5173)    │   │
-│  │  • Web Speech API (SpeechRecognition / TTS)         │   │
-│  │  • Axios → Proxy → Backend                          │   │
-│  └─────────────────────────────────────────────────────┘   │
-└──────────────────────────┬──────────────────────────────────┘
-                           │ HTTP / JSON + Bearer Token
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│                        SERVIDOR                              │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │  Node.js + Express                 (Puerto 3000)   │   │
-│  │  ┌─────────┐ ┌──────────┐ ┌────────┐ ┌──────────┐  │   │
-│  │  │  Auth   │ │ Products │ │  Cart  │ │ Checkout │  │   │
-│  │  │ (JWT)   │ │ (CRUD)   │ │ (REST) │ │ (Orders) │  │   │
-│  │  └─────────┘ └──────────┘ └────────┘ └──────────┘  │   │
-│  │  ┌───────────────────────────────────────────────┐  │   │
-│  │  │  Voice Module: intentMapper + responseBuilder │  │   │
-│  │  │  • search_product  • add_to_cart              │  │   │
-│  │  │  • get_cart_summary • checkout                │  │   │
-│  │  └───────────────────────────────────────────────┘  │   │
-│  └─────────────────────────────────────────────────────┘   │
-└──────────────────────────┬──────────────────────────────────┘
-                           │ Mongoose ODM
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│                      BASE DE DATOS                           │
-│  ┌─────────────────────────────────────────────────────┐   │
-│  │  MongoDB  (local: mongodb://localhost:27017/...)   │   │
-│  │  • Users  • Products  • Cart  • Orders  • Categories│   │
-│  └─────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────┘
-```
 
 ### Flujo de Voice Commerce (detalle)
 
@@ -144,7 +99,7 @@ Usuario habla
 
 ---
 
-## 📋 Requisitos previos
+## Requisitos previos
 
 - **Node.js** 18 o superior
 - **MongoDB** 6 o superior (instalación local)
@@ -155,11 +110,11 @@ Usuario habla
   - ❌ Firefox (no soporta SpeechRecognition)
   - ⚠️ Safari (soporte parcial)
 
-> 💡 **Nota:** La Web Speech API requiere conexión a internet para el reconocimiento de voz, aunque la app corra en `localhost`.
+> **Nota:** Web Speech API requiere conexión a internet para el reconocimiento de voz, aunque la app corra en `localhost`.
 
 ---
 
-## 🚀 Guía de instalación
+## Guía de instalación
 
 ### 1. Clonar el repositorio
 
@@ -185,7 +140,7 @@ JWT_SECRET=tu_clave_secreta
 JWT_EXPIRES_IN=7d
 ```
 
-> ⚠️ **Importante:** Cambia `JWT_SECRET` por una clave segura antes de usar en producción.
+> **Importante:** Cambia `JWT_SECRET` por una clave segura antes de usar en producción.
 
 **Poblar la base de datos:**
 ```bash
@@ -203,7 +158,7 @@ El proxy ya está configurado en `vite.config.js` para apuntar a `http://localho
 
 ---
 
-## ▶️ Guía de uso
+## Guía de uso
 
 ### Iniciar el Backend
 
@@ -240,7 +195,7 @@ npm run dev
 
 ---
 
-## 🎤 Comandos de voz disponibles
+## Comandos de voz disponibles
 
 | Comando de ejemplo | Intent | Resultado |
 |---|---|---|
@@ -259,7 +214,7 @@ npm run dev
 
 ---
 
-## 🧪 Tests
+## Tests
 
 ### Backend
 
@@ -286,7 +241,7 @@ El build debe completarse sin errores.
 
 ---
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
 ```
 voice-commerce/
@@ -325,7 +280,7 @@ voice-commerce/
 
 ---
 
-## ⚠️ Consideraciones importantes
+## Consideraciones importantes
 
 - **Modo prototipo:** El checkout no procesa pagos reales ni requiere dirección de envío. Los pedidos se crean con estado `simulated` y una dirección dummy para facilitar la demostración.
 - **Web Speech API:** El reconocimiento de voz requiere conexión a internet y funciona mejor en Chrome/Edge. En Firefox no está disponible.
@@ -334,6 +289,6 @@ voice-commerce/
 
 ---
 
-## 👤 Autor
+## Autoría
 
 Proyecto académico desarrollado como prototipo de Voice Commerce.
